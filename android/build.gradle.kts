@@ -1,3 +1,16 @@
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        maven(url = "https://chaquo.com/maven")   // ✅ Add Chaquopy repo
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.9.1")  // ✅ Your AGP version
+        classpath("com.chaquo.python:gradle:16.0.0")       // ✅ Chaquopy plugin
+    }
+}
+
 allprojects {
     repositories {
         google()
