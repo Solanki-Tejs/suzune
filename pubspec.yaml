@@ -9,6 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  provider: ^6.1.5+1
+  flex_color_scheme: ^8.4.0
+  shared_preferences: 
 
 dev_dependencies:
   flutter_test:
