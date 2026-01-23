@@ -10,9 +10,14 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
+    const darkFriendlySchemes = [
+      // FlexScheme.espresso,
+      FlexScheme.material,
+      FlexScheme.deepPurple,
+      FlexScheme.bahamaBlue,
+    ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Theme Settings")),
       body: ListView(
         children: [
           SwitchListTile(
@@ -24,17 +29,33 @@ class SettingsScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: DropdownButtonFormField<FlexScheme>(
-              value: theme.scheme,
+              value: darkFriendlySchemes.contains(theme.scheme)
+                  ? theme.scheme
+                  : darkFriendlySchemes.first, // safety fallback
+
               decoration: const InputDecoration(
                 labelText: "Color Scheme",
                 border: OutlineInputBorder(),
               ),
-              items: FlexScheme.values.map((scheme) {
+
+              items: darkFriendlySchemes.map((scheme) {
                 return DropdownMenuItem(
                   value: scheme,
-                  child: Text(scheme.name),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 6,
+                        backgroundColor: FlexColorScheme.light(
+                          scheme: scheme,
+                        ).primary,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(scheme.name),
+                    ],
+                  ),
                 );
               }).toList(),
+
               onChanged: (scheme) {
                 if (scheme != null) theme.setScheme(scheme);
               },

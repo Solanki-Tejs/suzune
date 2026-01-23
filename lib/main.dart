@@ -46,12 +46,34 @@ class _MainAppState extends State<MainApp> {
 
       theme: FlexThemeData.light(scheme: theme.scheme, useMaterial3: true),
 
-      darkTheme: FlexThemeData.dark(scheme: theme.scheme, useMaterial3: true),
+      darkTheme: FlexThemeData.dark(
+        // scheme: FlexScheme.indigo, // Or your preferred scheme
+        scheme: theme.scheme,
+        useMaterial3: true,
+
+        // High blend level creates that "blue-ish" dark feel automatically
+        // surfaceMode: FlexSurfaceMode.levelSurfacesLowScaffold,
+        // blendLevel: 20,
+
+        // Direct overrides for background colors
+        scaffoldBackground: const Color(0xFF151728),
+        // surface: const Color(0xFF1A1C2E),
+
+        // This ensures other UI elements (like cards) match the blue tint
+        // subThemesData: const FlexSubThemesData(
+        //   blendOnLevel: 20,
+        //   // useM3Colors: true,
+        // ),
+      ),
 
       themeMode: theme.themeMode,
 
       home: Scaffold(
-        appBar: AppBar(title: Text(currentScreen.toUpperCase())),
+        appBar: AppBar(
+          // backgroundColor: Colors.transparent,
+          forceMaterialTransparency: true,
+          title: Text(currentScreen.toUpperCase()),
+        ),
         drawer: Builder(
           builder: (context) {
             return AppDrawer(
